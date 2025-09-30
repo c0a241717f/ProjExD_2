@@ -1,5 +1,6 @@
 import os
 import random
+import time
 import sys
 import pygame as pg
 
@@ -50,6 +51,7 @@ def main():
                 return
         screen.blit(bg_img, [0, 0]) 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾の衝突判定
+            gameover(screen)
             return  # ゲームオーバー
         key_lst = pg.key.get_pressed()
         sum_mv = [0, 0]
@@ -80,8 +82,24 @@ def main():
         pg.display.update()
         tmr += 1
         clock.tick(50)
+def gameover(screen: pg.Surface) -> None:
+    bb_img2 = pg.Surface((WIDTH,HEIGHT))
+    bb_img2.set_alpha(200)
+    bb_img2.fill((0,0,0))
+    screen.blit(bb_img2,(0,0))
+    fonto = pg.font.Font(None,120)
+    txt = fonto.render("Game Over",True,(255,255,255))
+    txt_rct = txt.get_rect(center = (WIDTH//2, HEIGHT//2))
+    screen.blit(txt,txt_rct)
+    bb_img3 = pg.image.load("fig/8.png")
+    imgleft = bb_img3.get_rect(midright=(txt_rct.left - 20 , txt_rct.centery))
+    screen.blit(bb_img3,imgleft)
+    imgright = bb_img3.get_rect(midleft=(txt_rct.right + 20 ,txt_rct.centery))
+    screen.blit(bb_img3,imgright)
+    pg.display.update()
+    time.sleep(5)
 
-
+    
 if __name__ == "__main__":
     pg.init()
     main()
